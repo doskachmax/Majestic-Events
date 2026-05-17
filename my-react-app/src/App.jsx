@@ -183,8 +183,10 @@ function App() {
 
   const showLoginModal = () => { setAuthError(''); setShowLogin(true); };
 
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
+
   return (
-    <Router>
+    <Router basename={basename}>
       <div className="min-vh-100 d-flex flex-column">
         <Navigation
           user={user}
